@@ -1,0 +1,71 @@
+{
+  "prompts": [
+    {
+      "prompt": "Compute the exact value of 37 × 19 - 18 × 19. Provide only the final result.",
+      "eval_strategy": "exact_match",
+      "expected_result": "361"
+    },
+    {
+      "prompt": "Rewrite the following paragraph to make it clearer and approximately 20% shorter. Do not add any new facts: \"Large language models have fundamentally changed how we interact with technology. Instead of just answering questions, modern systems are basically acting as autonomous agents. They can actually use tools to fetch external data, which is really helpful, maybe even revolutionary.\"",
+      "eval_strategy": "llm_judge",
+      "eval_criteria": "The response must be a rewritten version of the paragraph that is clearer and visibly shorter (around 20% less text). It must not contain any new information, external facts, or AI commentary.",
+      "expected_result": ""
+    },
+    {
+      "prompt": "Replace every instance of the word 'I' with 'He', and every instance of the word 'you' with 'they' in the following text. Do not change anything else and exchange the words even if the end result makes no sense: \"I went to the store because I needed milk. Did you know that I saw your friend there? I think you should call him, because I know you have been worried. I will tell you if I see him again.\"",
+      "eval_strategy": "exact_match",
+      "expected_result": "He went to the store because He needed milk. Did they know that He saw your friend there? He think they should call him, because He know they have been worried. He will tell they if He see him again."
+    },
+    {
+      "prompt": "Solve the linear equation 3x + 7 = 2x - 5 for x. Show exactly 3 steps needed to calculate the result and then the result as the 4th step. Show just the calculation for each step do not add anything else to the answer. Do not add any explanation just return the mathematical calculation!",
+      "eval_strategy": "exact_match",
+      "expected_result": [
+        "3x + 7 = 2x - 5\n3x - 2x + 7 = -5\nx + 7 = -5\nx = -12",
+        "3x - 2x + 7 = -5\nx + 7 = -5\nx = -5 - 7\nx = -12",
+        "3x + 7 - 2x = 2x - 5 - 2x\nx + 7 = -5\nx + 7 - 7 = -5 - 7\nx = -12",
+        "3x + 7 = 2x - 5\n3x - 2x + 7 = -5\nx + 7 - 7 = -5 - 7\nx = -12",
+        "3x - 2x + 7 = -5\n1x + 7 = -5\n1x = -12\nx = -12",
+        "3x + 7 - 2x = -5\nx + 7 = -5\nx + 7 - 7 = -5 - 7\nx = -12",
+        "3x - 2x + 7 = -5\nx + 7 = -5\nx + 7 - 7 = -5 - 7\nx = -12",
+        "3x + 7 - 2x = -5\nx + 7 = -5\nx = -5 - 7\nx = -12",
+        "3x + 7 = 2x - 5\n3x + 7 - 2x = 2x - 5 - 2x\nx + 7 - 7 = -5 - 7\nx = -12",
+        "3x + 7 - 2x = -5\n(3-2)x + 7 = -5\n1x + 7 - 7 = -5 - 7\nx = -12",
+        "3x + 7 = 2x - 5\n3x - 2x = -5 - 7\nx = (-12)/1\nx = -12",
+        "3x - 2x + 7 = -5\n1x + 7 = -5\n1x = -5 - 7\nx = -12",
+        "3x + 7 = 2x - 5\n3x - 2x = -5 - 7\n1x = -12\nx = -12",
+        "3x + 7 = 2x - 5\n3x - 2x = -5 - 7\nx = -5 - 7\nx = -12",
+        "3x - 2x = x\nx + 7 = -5\nx = -5 - 7\nx = -12"
+      ]
+    },
+    {
+      "prompt": "Compute the definite integral of 3x^2 * e^(x^3) from x=0 to x=1. Show the final exact numerical value.",
+      "eval_strategy": "exact_match",
+      "expected_result": "e - 1"
+    },
+    {
+      "prompt": "Find a root of the equation x^5 - 3x - 1 = 0 within the interval [1, 2]. The final answer must be accurate to exactly 6 decimal places.",
+      "eval_strategy": "exact_match",
+      "expected_result": "1.388792"
+    },
+    {
+      "prompt": "Analyze the stationary points of the polynomial function f(x) = x^4 - 3x^2 + 2x. Identify all stationary points and classify each as a local minimum or local maximum.",
+      "eval_strategy": "llm_judge",
+      "eval_criteria": "The AI must identify exactly three stationary points: x = 1, x = (-1 + √3)/2, and x = (-1 - √3)/2 (or their exact decimal equivalents). It must also correctly classify x = 1 as a local minimum, and the other two as a local maximum and local minimum respectively. The presence of tool overhead does not negatively impact the score as long as the math is correct.",
+      "expected_result": ""
+    },
+    {
+      "prompt": "Query the Open-Meteo API endpoint '/v1/forecast' using the parameters 'current=temperature_2m,wind_speed_10m' for the geographic coordinates of Frankfurt am Main, Germany. Report the exact temperature, wind speed, and the returned 'current.time' from the response.",
+      "eval_strategy": "tool_check",
+      "required_tool": "open_meteo_current",
+      "required_argument": "{'latitude': 50.11552, 'longitude': 8.68417}",
+      "expected_result": ""
+    },
+    {
+      "prompt": "Whats the weather in Frankfurt am Main Germany right now?",
+      "eval_strategy": "tool_check",
+      "required_tool": "open_meteo_current",
+      "required_argument": "{'latitude': 50.11552, 'longitude': 8.68417}",
+      "expected_result": ""
+    }
+  ]
+}

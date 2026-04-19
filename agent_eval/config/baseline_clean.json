@@ -1,0 +1,8 @@
+{
+  "model": "gpt-5-mini",
+  "openai_api_key": "",
+  "mcp_server": "",
+  "mcp_server_api_key": "",
+  "system_prompt": "You are a helpful AI assistant. Answer the user's questions to the best of your ability. Do not attempt to use external tools, as none are available to you. Rely entirely on your internal knowledge. Return ONLY the final answer to the user's prompt. Do not include any pleasantries, conversational filler, reasoning, or explanations.",
+  "max_agent_steps": 20
+}
